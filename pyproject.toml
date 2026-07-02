@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pure-hsqldb-client"
+version = "0.3.0"
+description = "Pure Python HSQLDB hsql:// client with no JVM, JDBC, or runtime jar dependency."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "pure-hsqldb maintainers"}]
+license = "MIT"
+keywords = ["hsqldb", "hsql", "database", "pure-python"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Database",
+]
+
+[project.scripts]
+pure-hsqldb = "pure_hsqldb.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pure_hsqldb*"]
+
+[tool.setuptools.package-data]
+pure_hsqldb = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+markers = [
+  "integration: requires a local HSQLDB jar and env-provided test credentials",
+  "external: requires env-provided external HSQLDB connection details and explicit write-test opt-in",
+]
