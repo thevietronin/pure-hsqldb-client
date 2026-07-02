@@ -87,6 +87,34 @@ finally:
 
 `paramstyle` is `qmark`. Parameterized execution uses server-side prepare/execute.
 
+## Full Routine Demo Script
+
+The repository includes `examples/hsqldb_routines_demo.py`, an end-to-end script that exercises:
+
+- prepared scalar query
+- `CREATE TABLE`
+- prepared inserts
+- `SELECT`
+- `UPDATE`
+- rollback and commit
+- `CREATE FUNCTION`
+- function call
+- `CREATE PROCEDURE`
+- `CALL`
+- `DELETE`
+- cleanup
+
+Run it with environment variables:
+
+```bash
+export HSQLDB_URL='hsql://<host>:<port>/<database>'
+export HSQLDB_USER='<username>'
+export HSQLDB_PASSWORD='<password>'
+python examples/hsqldb_routines_demo.py --json
+```
+
+Use `--keep` if you want to inspect the generated objects instead of dropping them.
+
 ## CLI
 
 Do not pass credentials directly as command-line arguments. Use an environment variable, stdin, or an interactive prompt.

@@ -12,7 +12,7 @@ cleanup_caches() {
 
 cleanup_caches
 
-"$PYTHON_BIN" -m compileall -q src tests
+"$PYTHON_BIN" -m compileall -q src tests examples
 "$PYTHON_BIN" -m pytest -q
 cleanup_caches
 
@@ -22,12 +22,12 @@ if find . -type f \( -name '*.jar' -o -name '*.class' -o -name '*.java' \) -prin
   exit 1
 fi
 
-if rg -n -i -uu 'manager99|CRX|opencrx|\bsa\b|/home/student|/mnt/data|BEGIN:VCARD|vcard|jdbc:hsqldb:[^\n]*(user|password|;user=|;password=)|secret|token|api_key|passwd|\b10\.[0-9]{1,3}\.|\b192\.168\.|\b172\.(1[6-9]|2[0-9]|3[0-1])\.' README.md pyproject.toml src tests; then
+if rg -n -i -uu 'manager99|CRX|opencrx|\bsa\b|/home/student|/mnt/data|BEGIN:VCARD|vcard|jdbc:hsqldb:[^\n]*(user|password|;user=|;password=)|secret|token|api_key|passwd|\b10\.[0-9]{1,3}\.|\b192\.168\.|\b172\.(1[6-9]|2[0-9]|3[0-1])\.' README.md pyproject.toml src tests examples; then
   echo "high-risk sensitive pattern found" >&2
   exit 1
 fi
 
-if rg -n -uu -- '--password(\s|=|$)' README.md src tests; then
+if rg -n -uu -- '--password(\s|=|$)' README.md src tests examples; then
   echo "raw CLI password option found" >&2
   exit 1
 fi
